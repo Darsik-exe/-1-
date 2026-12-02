@@ -150,9 +150,9 @@ int main() {
         if (s[i] == ')') {
             while (st.top().first) {
                 cs.push(node(st.top().second, st.top().first));
-                st.pop();
+                st >> 1;
             }
-            st.pop();
+            st >> 1;
             
             continue;
         }
@@ -162,7 +162,7 @@ int main() {
         if (s[i] == '(') {
             x.first = 0;
             x.second = s[i]; 
-            st.push(x);
+            st << x;
 
             continue;
         }
@@ -177,17 +177,17 @@ int main() {
 
         while (!st.empty() && (st.top().first > x.first || (x.first <= 2 && st.top().first == x.first))) {
             cs.push(node(st.top().second, st.top().first));
-            st.pop();
+            st >> 1;
         }
 
-        st.push(x);
+        st << x;
     }
     
     if (!number.empty()) cs.push(number);
     
     while (!st.empty()) {
         cs.push(node(st.top().second, st.top().first));
-        st.pop();
+        st >> 1;
     }
     
     } // end of block
@@ -201,24 +201,24 @@ int main() {
         cs.pop();
 
         if (to.type == -1) {
-            ans.push(toInt(to.s));
+            ans << toInt(to.s);
             
             continue;
         }
         
         if (to.type == 4) {
             int x = ans.top();
-            ans.pop();
-            ans.push(-x);
+            ans >> 1;
+            ans << -x;
         
             continue;
         }
 
         long double x = ans.top();
-        ans.pop();
+        ans >> 1;
 
         long double y = ans.top();
-        ans.pop();
+        ans >> 1;
 
         if (to.s == "/") 
             y /= x;
@@ -232,7 +232,7 @@ int main() {
         if (to.s == "-") 
             y -= x;
 
-        ans.push(y);
+        ans << y;
     }
 
 
